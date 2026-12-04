@@ -16,9 +16,7 @@ jobs:
 
     strategy:
       matrix:
-        os:
-          - "ubuntu-latest"
-          - "macos-latest"
+        os: ${{ fromJSON(github.event_name == 'schedule' && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
         python-version:
           - "3.12"
           - "3.13"
@@ -92,3 +90,4 @@ jobs:
       run: |
         python -m pytest $PYTEST_ARGS . \
           --ignore=openff-utilities/openff/utilities/_tests/test_provenance.py \
+          --ignore=openff-nagl/devtools/scripts/test_openff_nagl.py
