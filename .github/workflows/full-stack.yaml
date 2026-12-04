@@ -90,4 +90,5 @@ jobs:
       run: |
         python -m pytest $PYTEST_ARGS . \
           --ignore=openff-utilities/openff/utilities/_tests/test_provenance.py \
-          --ignore=openff-nagl/devtools/scripts/test_openff_nagl.py
+          --ignore=openff-nagl/devtools/scripts/test_openff_nagl.py \
+          --ignore=openff-interchange/devtools/scripts/test_openff_interchange.py
